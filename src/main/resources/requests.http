@@ -1,0 +1,67 @@
+POST http://localhost:8080/api/v1/users/create
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "email": "john@com",
+  "password": "1234"
+}
+###
+GET http://localhost:8080/api/v1/users/1
+Content-Type: application/json
+
+###
+GET http://localhost:8080/api/v1/bankcards/1
+Content-Type: application/json
+
+###
+POST http://localhost:8080/api/v1/bankcards/create
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlcyI6WyJST0xFX1VTRVIiXSwic3ViIjoiam9obkBjb20iLCJpYXQiOjE3NzQ0MTIxMjksImV4cCI6MTc3NDQxNTcyOX0.6wImiLPQKMzetE94EMyghQC7az8fFRvFvRojaT0HMUo
+
+{
+  "cardName": "For online",
+  "cvv": "345",
+  "type": "DEPOSIT",
+  "user": {
+    "userId": 1
+  }
+}
+###
+POST http://localhost:8080/api/v1/bankcards/1/update
+Content-Type: application/json
+Authorization: Bearer ????
+
+{
+    "cardName": "For online55555",
+    "cardNumber": "1111222233334444",
+    "cardAmount": 11111110011.2,
+    "type": "DEPOSIT",
+    "user": {
+        "userId": 1
+    }
+}
+###
+POST http://localhost:8080/api/v1/auth/authenticate
+Content-Type: application/json
+
+{
+    "email": "john@com",
+    "password": "1234"
+}
+###
+DELETE http://localhost:8080/api/v1/bankcards/49/delete
+Authorization: Bearer ????
+###
+
+POST http://localhost:8080/api/v1/transactions/transfer
+Content-Type: application/json
+Authorization: Bearer ????
+
+{
+    "sourceCardNumber": "1111222233334444",
+    "destinationCardNumber": "1111222233335555",
+    "amount": 1000.00,
+    "description": "for medicine"
+}
